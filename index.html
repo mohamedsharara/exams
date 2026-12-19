@@ -182,6 +182,11 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .brand-txt .wa-header:hover{background:rgba(34,197,94,.28)}
 .brand-txt .wa-header:focus-visible{outline:2px solid #a7f3d0;outline-offset:2px}
 </style>
+
+<style>
+.result-actions{display:flex;justify-content:center;margin-top:12px}
+.result-retake{margin:0 auto;min-width:190px;max-width:100%;white-space:normal}
+</style>
 </head>
 <body>
 <header class="hdr">
@@ -485,6 +490,31 @@ body{margin:0;background:var(--bg);color:var(--ink);
   });
 
   start();
+})();
+</script>
+
+<script data-retake-enhancement>
+(function(){
+  var result=document.getElementById('result');
+  if(!result)return;
+  var observer=new MutationObserver(function(){
+    if(result.hidden)return;
+    var summary=result.querySelector('.res-top');
+    if(!summary||result.querySelector('.result-retake'))return;
+    var row=document.createElement('div');
+    row.className='result-actions';
+    var button=document.createElement('button');
+    button.type='button';
+    button.className='btn result-retake';
+    button.textContent='أعد الاختبار';
+    button.addEventListener('click',function(){
+      var existing=document.getElementById('gradeBtn');
+      if(existing)existing.click();
+    });
+    row.appendChild(button);
+    summary.insertAdjacentElement('afterend',row);
+  });
+  observer.observe(result,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
 })();
 </script>
 </body>
