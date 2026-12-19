@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b2440">
+<meta name="description" content="امتحان تدريبي تفاعلي على بنك أسئلة الحاسب الآلي — الصف الأول الإعدادي، قناة كودي مع أستاذ محمد حسن.">
+<title>امتحان الحاسب الآلي — الصف الأول الإعدادي | قناة كودي</title>
+<style>*,*::before,*::after{box-sizing:border-box}
+:root{
+  --navy:#0b2440; --navy-2:#12395f; --accent:#22d3ee;
+  --bg:#eef2f8; --card:#fff; --ink:#0f172a; --muted:#5b6b82; --line:#e3e9f2;
+  --ok:#15803d; --ok-bg:#e9f8ef; --ok-line:#9fdcb4;
+  --bad:#b91c1c; --bad-bg:#fdeceb; --bad-line:#f3b3b0;
+  --warn:#92700c; --warn-bg:#fdf6e0; --warn-line:#ecdcae;
+  --r:18px; --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px -12px rgba(15,23,42,.18);
+}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic",Tahoma,"Geeza Pro",Arial,sans-serif;
+  font-size:17px;line-height:1.75}
+.wrap{max-width:780px;margin:0 auto;padding:0 14px 130px}
+.hdr{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 60%,#15496f 100%);color:#fff;
+  border-radius:0 0 26px 26px;padding:16px 16px 18px;box-shadow:0 10px 30px -18px rgba(11,36,64,.9)}
+.hdr-in{max-width:780px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.mark{width:46px;height:46px;border-radius:13px;background:linear-gradient(140deg,#22d3ee,#0ea5e9 60%,#6366f1);
+  display:grid;place-items:center;flex:0 0 auto;box-shadow:0 6px 16px -8px rgba(34,211,238,.9)}
+.mark svg{width:26px;height:26px;display:block}
+.brand-txt b{display:block;font-size:1.06rem;line-height:1.35}
+.brand-txt span{display:block;font-size:.82rem;color:#b8d4ea;line-height:1.4}
+.social{margin-inline-start:auto;display:flex;gap:8px}
+.social a{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+  background:rgba(255,255,255,.1);color:#e8f4ff;transition:background .18s,transform .18s}
+.social a:hover,.social a:focus-visible{background:rgba(255,255,255,.2);transform:translateY(-1px)}
+.social svg{width:20px;height:20px}
+.hero{background:var(--card);border-radius:var(--r);padding:20px 18px;margin:16px 0;box-shadow:var(--shadow);border:1px solid var(--line)}
+.pill{display:inline-block;background:#e6f7fb;color:#0e7490;border:1px solid #bdeef7;
+  font-size:.82rem;font-weight:700;padding:5px 12px;border-radius:999px;margin-bottom:10px}
+.hero h1{margin:.1em 0 .35em;font-size:1.42rem;line-height:1.5;letter-spacing:-.2px}
+.hero p{margin:0;color:var(--muted);font-size:.97rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:15px 0 0}
+.stat{background:#f6f9fd;border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center}
+.stat b{display:block;font-size:1.2rem;color:var(--navy);line-height:1.3}
+.stat span{font-size:.72rem;color:var(--muted)}
+.note{margin-top:14px;background:#fffbf0;border:1px solid var(--warn-line);border-radius:12px;padding:10px 12px;font-size:.88rem;color:#6b5410;line-height:1.7}
+.credit{margin-top:14px;padding-top:13px;border-top:1px dashed var(--line);font-size:.9rem;color:var(--muted)}
+.credit b{color:var(--navy)}
+.prog{position:sticky;top:0;z-index:20;background:rgba(238,242,248,.95);backdrop-filter:blur(8px);
+  padding:9px 14px 7px;margin:0 -14px;border-bottom:1px solid rgba(226,233,242,.9)}
+.prog-top{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--muted);margin-bottom:6px}
+.prog-top b{color:var(--navy);font-variant-numeric:tabular-nums}
+.bar{height:9px;border-radius:99px;background:#dde6f1;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#0ea5e9,#22d3ee);transition:width .35s ease}
+.sec{margin:24px 0 6px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sec h2{font-size:1.06rem;margin:0;color:var(--navy)}
+.sec em{font-style:normal;font-size:.76rem;color:#0e7490;background:#e6f7fb;padding:3px 9px;border-radius:99px;border:1px solid #cdeef7}
+.q{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 15px;
+  margin:11px 0;box-shadow:0 1px 2px rgba(15,23,42,.04);transition:border-color .2s,background .2s}
+.q-head{display:flex;gap:9px;align-items:flex-start;margin-bottom:11px}
+.num{flex:0 0 auto;min-width:30px;height:30px;border-radius:9px;background:#eef3fa;color:#4a5f7a;
+  font-size:.82rem;font-weight:700;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.q-text{font-size:1.05rem;line-height:1.85;word-break:break-word}
+.q-text.ltr{direction:ltr;text-align:right}
+.opts{display:grid;gap:8px}
+.tf{grid-template-columns:1fr 1fr}
+.opt{display:flex;align-items:center;gap:10px;width:100%;text-align:start;cursor:pointer;
+  background:#f8fafd;border:1.5px solid #dbe3ee;border-radius:13px;padding:12px 13px;min-height:52px;
+  font-family:inherit;font-size:1rem;color:var(--ink);line-height:1.6;
+  transition:background .16s,border-color .16s,transform .08s}
+.opt:active{transform:scale(.992)}
+.opt .lbl{flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:#e6edf7;color:#42556e;
+  font-size:.82rem;font-weight:700;display:grid;place-items:center}
+.opt .tx{flex:1;min-width:0}
+.opt .tx.ltr{direction:ltr;text-align:right}
+.opt:hover{border-color:#b9c8dc;background:#f2f7ff}
+.opt[aria-pressed="true"]{background:#e8f4ff;border-color:#2f7fd0;box-shadow:0 0 0 3px rgba(47,127,208,.13)}
+.opt[aria-pressed="true"] .lbl{background:#2f7fd0;color:#fff}
+.opt:disabled{cursor:default}
+.tfbtn{justify-content:center;font-weight:700;font-size:1.05rem;gap:8px}
+.tfbtn .ico{font-size:1.1rem;line-height:1}
+.q.good{border-color:var(--ok-line);background:#fbfffc}
+.q.bad{border-color:var(--bad-line);background:#fffbfb}
+.q.miss{border-color:var(--warn-line);background:#fffdf4}
+.mark-badge{font-size:.74rem;font-weight:700;padding:3px 9px;border-radius:99px;margin-inline-start:auto;white-space:nowrap}
+.mark-badge.good{background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok-line)}
+.mark-badge.bad{background:var(--bad-bg);color:var(--bad);border:1px solid var(--bad-line)}
+.mark-badge.miss{background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn-line)}
+.opt.correct{background:var(--ok-bg);border-color:var(--ok-line)}
+.opt.correct .lbl{background:var(--ok);color:#fff}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad-line)}
+.opt.wrong .lbl{background:var(--bad);color:#fff}
+.ta{width:100%;min-height:104px;border-radius:13px;border:1.5px solid #dbe3ee;padding:12px 13px;
+  font-family:inherit;font-size:1rem;line-height:1.8;background:#fbfdff;color:var(--ink);resize:vertical}
+.ta:focus{outline:none;border-color:#2f7fd0;box-shadow:0 0 0 3px rgba(47,127,208,.12)}
+.ta:disabled{background:#f4f7fb;color:#41546c}
+.model{margin-top:11px;background:#f2f9ff;border:1px solid #cfe6f7;border-radius:13px;padding:12px 13px}
+.model-t{font-weight:800;color:#0e7490;font-size:.86rem;margin-bottom:5px}
+.model-b{font-size:.97rem;line-height:1.85}
+.your{margin-top:9px;background:#f7f9fc;border:1px dashed var(--line);border-radius:12px;padding:10px 12px;font-size:.93rem;color:#41546c;line-height:1.8}
+.your b{color:var(--navy);display:block;font-size:.8rem;margin-bottom:3px}
+.selfmark{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:11px}
+.sm{padding:11px 6px;border-radius:12px;border:1.5px solid #dbe3ee;background:#fff;font-family:inherit;
+  font-size:.86rem;font-weight:800;cursor:pointer;color:#41546c;min-height:48px;line-height:1.4}
+.sm[aria-pressed="true"]{background:#e8f4ff;border-color:#2f7fd0;color:#0b3f6b}
+.sm.full[aria-pressed="true"]{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.sm.half[aria-pressed="true"]{background:var(--warn-bg);border-color:#d8b64a;color:var(--warn)}
+.sm.zero[aria-pressed="true"]{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.actions{position:fixed;inset-inline:0;bottom:0;z-index:30;background:rgba(255,255,255,.97);
+  border-top:1px solid var(--line);box-shadow:0 -8px 24px -18px rgba(15,23,42,.5);backdrop-filter:blur(8px);
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.actions-in{max-width:780px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.actions .state{font-size:.82rem;color:var(--muted);line-height:1.45}
+.actions .state b{color:var(--navy);font-variant-numeric:tabular-nums}
+.btn{margin-inline-start:auto;border:0;border-radius:14px;padding:14px 22px;font-family:inherit;
+  font-size:1.04rem;font-weight:800;color:#04222e;cursor:pointer;min-height:54px;white-space:nowrap;
+  background:linear-gradient(135deg,#22d3ee,#0ea5e9);box-shadow:0 10px 22px -12px rgba(14,165,233,.9);
+  transition:transform .1s,filter .18s}
+.btn:hover{filter:brightness(1.05)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:#eef3fa;color:var(--navy);box-shadow:none;border:1.5px solid #d7e1ee}
+.result{scroll-margin-top:78px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:22px 18px;box-shadow:var(--shadow);margin:20px 0;animation:pop .4s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.res-top{display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:center}
+.donut{position:relative;width:132px;height:132px;flex:0 0 auto}
+.donut svg{transform:rotate(-90deg)}
+.donut .val{position:absolute;inset:0;display:grid;place-items:center;text-align:center;line-height:1.1}
+.donut .val b{font-size:1.85rem;color:var(--navy);font-variant-numeric:tabular-nums}
+.donut .val span{font-size:.72rem;color:var(--muted)}
+.res-score{text-align:center;min-width:180px}
+.res-score .big{font-size:1.5rem;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
+.res-score .sub{color:var(--muted);font-size:.92rem}
+.res-score .msg{margin-top:8px;font-size:.95rem;font-weight:700}
+.breakdown{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px}
+.bd{background:#f6f9fd;border:1px solid var(--line);border-radius:14px;padding:11px 8px;text-align:center}
+.bd b{display:block;font-size:1.06rem;color:var(--navy);font-variant-numeric:tabular-nums}
+.bd span{font-size:.74rem;color:var(--muted)}
+.pending{margin-top:12px;background:var(--warn-bg);border:1px solid var(--warn-line);color:#6b5410;
+  border-radius:12px;padding:10px 12px;font-size:.88rem;text-align:center}
+.rev-title{margin:24px 0 6px;font-size:1.05rem;color:var(--navy);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rev-title em{font-style:normal;font-size:.76rem;color:var(--bad);background:var(--bad-bg);padding:2px 9px;border-radius:99px}
+.rev-item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin:10px 0}
+.rev-item .rv-q{font-size:.99rem;line-height:1.8;margin-bottom:8px}
+.rev-item .rv-q .n{color:var(--muted);font-size:.82rem;font-weight:700}
+.rv-row{display:flex;gap:8px;font-size:.92rem;padding:6px 10px;border-radius:10px;margin-top:6px;align-items:flex-start}
+.rv-row.you{background:var(--bad-bg);color:#8a1c1c}
+.rv-row.right{background:var(--ok-bg);color:#14612f}
+.rv-row span{flex:0 0 auto;font-weight:700}
+.allgood{background:var(--ok-bg);border:1px solid var(--ok-line);color:#14612f;border-radius:14px;padding:14px;text-align:center;font-weight:700}
+.ftr{margin:28px 0 10px;text-align:center;color:var(--muted);font-size:.86rem}
+.ftr .fl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.ftr .fl a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:var(--navy);
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 14px;font-weight:600;font-size:.88rem}
+.ftr .fl a:hover{border-color:#b9c8dc;background:#f7fbff}
+.ftr .fl svg{width:18px;height:18px}
+.ftr .cp{margin-top:10px;font-size:.76rem;color:#8a99ad}
+@media (max-width:430px){
+  body{font-size:16px}
+  .hero h1{font-size:1.24rem}
+  .q-text{font-size:1.01rem}
+  .opt{padding:11px 12px}
+  .btn{padding:13px 16px;font-size:1rem}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .brand-txt span{font-size:.76rem}
+  .social a{width:36px;height:36px}
+  .selfmark{grid-template-columns:1fr;gap:7px}
+  .breakdown{grid-template-columns:repeat(3,1fr);gap:6px}
+  .bd b{font-size:.98rem}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="hdr-in">
+    <div class="brand">
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#04222e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 7.5 5.5 12 10 16.5"/><path d="M14 7.5 18.5 12 14 16.5"/></svg></span>
+      <span class="brand-txt"><b>قناة كودي</b><span>مع أستاذ محمد حسن</span></span>
+    </div>
+    <nav class="social" aria-label="روابط القناة">
+      <a href="https://www.youtube.com/@kodycode" target="_blank" rel="noopener" aria-label="يوتيوب"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.9-.5-5.8c-.3-1-1.1-1.8-2.1-2.1C18.5 3.6 12 3.6 12 3.6s-6.5 0-8.4.5c-1 .3-1.8 1.1-2.1 2.1C1 8.1 1 12 1 12s0 3.9.5 5.8c.3 1 1.1 1.8 2.1 2.1 1.9.5 8.4.5 8.4.5s6.5 0 8.4-.5c1-.3 1.8-1.1 2.1-2.1.5-1.9.5-5.8.5-5.8zM9.8 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a href="https://t.me/codysec" target="_blank" rel="noopener" aria-label="تليجرام"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 20c-.2 1.1-.9 1.4-1.8.9l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.1 13.2l-4.7-1.5c-1-.3-1-1 .2-1.5l18.4-7.1c.9-.3 1.6.2 1.9 1.2z"/></svg></a>
+      <a href="https://www.instagram.com/kodycode.eg" target="_blank" rel="noopener" aria-label="إنستجرام"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.3 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .3-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.3-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.3 2.2-.4 1.3-.1 1.7-.1 4.9-.1zm0 3.4a6.4 6.4 0 1 0 0 12.8 6.4 6.4 0 0 0 0-12.8zm0 10.5a4.1 4.1 0 1 1 0-8.2 4.1 4.1 0 0 1 0 8.2zm8.2-10.8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"/></svg></a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <span class="pill">الصف الأول الإعدادي</span>
+    <h1>امتحان تدريبي على بنك أسئلة الحاسب الآلي</h1>
+    <p>امتحان قصير من 24 درجة: 5 أسئلة صح وغلط + 5 اختيار من متعدد + سؤالان مقاليان. الأسئلة تُسحب عشوائيًا من بنك أسئلة الفصل الدراسي الأول، وبتتغير كل مرة تفتح الصفحة.</p>
+    <div class="stats">
+      <div class="stat"><b>5</b><span>صح أم خطأ</span></div>
+      <div class="stat"><b>5</b><span>اختيار من متعدد</span></div>
+      <div class="stat"><b>2</b><span>أسئلة مقالية</span></div>
+      <div class="stat"><b>24</b><span>الدرجة النهائية</span></div>
+    </div>
+    <div class="note">الأسئلة تتغيّر كل مرة تفتح الصفحة. في القسم المقالي: تكتب إجابتك، وبعد التسليم تظهر الإجابة النموذجية وتحدد درجتك بنفسك — مطابقة (2) أو ناقصة (1) أو غلط (0).</div>
+    <div class="credit">إعداد <b>أ. محمد حسن</b> — معلم الحاسب الآلي وتكنولوجيا المعلومات</div>
+  </section>
+
+  <div class="prog">
+    <div class="prog-top"><span>تقدّمك في الامتحان</span><span><b id="cnt">0</b> من <b id="tot2">12</b></span></div>
+    <div class="bar"><i id="bar"></i></div>
+  </div>
+
+  <div class="sec"><h2>القسم الأول: ضع علامة صح أو غلط</h2><em>5 أسئلة × درجتين = 10 درجات</em></div>
+  <div id="tfList"></div>
+
+  <div class="sec"><h2>القسم الثاني: اختر الإجابة الصحيحة</h2><em>5 أسئلة × درجتين = 10 درجات</em></div>
+  <div id="mcqList"></div>
+
+  <div class="sec"><h2>القسم الثالث: أجب عن الأسئلة المقالية</h2><em>سؤالان × درجتين = 4 درجات</em></div>
+  <div id="essayList"></div>
+
+  <section id="result" class="result" hidden></section>
+  <section id="review" hidden></section>
+
+  <footer class="ftr">
+    <div>قناة كودي — مع أستاذ محمد حسن</div>
+    <div class="fl">
+      <a href="https://www.youtube.com/@kodycode" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.9-.5-5.8c-.3-1-1.1-1.8-2.1-2.1C18.5 3.6 12 3.6 12 3.6s-6.5 0-8.4.5c-1 .3-1.8 1.1-2.1 2.1C1 8.1 1 12 1 12s0 3.9.5 5.8c.3 1 1.1 1.8 2.1 2.1 1.9.5 8.4.5 8.4.5s6.5 0 8.4-.5c1-.3 1.8-1.1 2.1-2.1.5-1.9.5-5.8.5-5.8zM9.8 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg> يوتيوب</a>
+      <a href="https://t.me/codysec" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 20c-.2 1.1-.9 1.4-1.8.9l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.1 13.2l-4.7-1.5c-1-.3-1-1 .2-1.5l18.4-7.1c.9-.3 1.6.2 1.9 1.2z"/></svg> تليجرام</a>
+      <a href="https://www.instagram.com/kodycode.eg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.3 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .3-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.3-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.3 2.2-.4 1.3-.1 1.7-.1 4.9-.1zm0 3.4a6.4 6.4 0 1 0 0 12.8 6.4 6.4 0 0 0 0-12.8zm0 10.5a4.1 4.1 0 1 1 0-8.2 4.1 4.1 0 0 1 0 8.2zm8.2-10.8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"/></svg> إنستجرام</a>
+    </div>
+    <div class="cp">إعداد أ. محمد حسن — مادة الحاسب الآلي وتكنولوجيا المعلومات</div>
+  </footer>
+</div>
+
+<div class="actions">
+  <div class="actions-in">
+    <div class="state" id="state">أجبت <b>0</b> من <b>12</b></div>
+    <button class="btn" id="gradeBtn" type="button">سلّم الامتحان</button>
+  </div>
+</div>
+
+<script>window.__DATA__={"tf":[{"q":"تساهم أدوات التكنولوجيا الخضراء في زيادة معدل تلوث البيئة نتيجة استخدامها","a":false},{"q":"تعد السيارات الكهربائية أحد أشكال التكنولوجيا الخضراء","a":true},{"q":"تعتمد فكرة أجهزة الاستشعار في صنابير المياه فقط على إيقاف المياه بشكل تلقائي","a":false},{"q":"يطلق مفهوم المباني الخضراء على المؤسسات التي تستطيع ترشيد استهلاك مواردها","a":true},{"q":"تقليل النفايات التي يتم إنتاجها من خلال إعادة الاستخدام وإصلاح المنتجات يطلق عليه إدارة النفايات","a":true},{"q":"المباني الخضراء تؤدي إلى زيادة استهلاك الطاقة","a":false},{"q":"التكنولوجيا الخضراء لا تساعد على تسريع عملية التحول الرقمي","a":false},{"q":"من تطبيقات التكنولوجيا الخضراء والتحول الرقمي الزراعة الدقيقة","a":true},{"q":"عند استخدامك بوابة مصر الرقمية، ُيعد ذلك أحد الاستخدامات غير المسئولة لمواقع الإنترنت","a":false},{"q":"من أمثلة تطبيقات التكنولوجيا الخضراء والتحول الرقمي مًعا المدن الذكية","a":true},{"q":"تعمل التكنولوجيا الخضراء وأدوات التحول الرقمي على تقليل الأضرار على البيئة المحيطة","a":true},{"q":"من أحد تطبيقات الدفع الإلكتروني E-MAIL","a":false},{"q":"يتم إدارة المكونات المادية لجهاز الكمبيوتر من خلال برنامج معالجة النصوص","a":false},{"q":"تعمل أجهزة التليفزيون الذكية على أنظمة تشغيل مثل Android TV و Tizen","a":true},{"q":"محطات نقاط البيع عبارة عن جهاز إلكتروني يستطيع من خلاله العميل دفع ثمن المنتجات التي قام بشرائها","a":true},{"q":"استخدام الأجهزة القابلة للارتداء Wearable Devices مثل الساعات الذكية لا يحتاج لنظام تشغيل","a":false},{"q":"حين يكتشف نظام التشغيل جهاز ملحق جديد تلقائًيا، يقوم بتثبيت برنامج التشغيل Driver المناسب","a":true},{"q":"تدعم نظم التشغيل العديد من الأجهزة الملحقة بالكمبيوتر مثل الطابعة، كاميرا الويب","a":true},{"q":"إزالة البرامج غير المستخدمة تؤدي إلى زيادة المساحة المستخدمة على القرص الصلب","a":false},{"q":"يساعدك نظام التشغيل في إلغاء تثبيت البرنامج","a":true},{"q":"يمكن إلغاء تثبيت البرنامج من خلال لوحة التحكم Control Panel","a":true},{"q":"تأتي العديد من البرامج مصحوبة بأمر إزالة أو إلغاء التثبيت الخاص بها","a":true},{"q":"تؤدي إزالة البرامج غير المستخدمة إلى بطء في جهاز الكمبيوتر","a":false},{"q":"أنظمة التشغيل الحديثة لا تتضمن قائمة من برامج التشغيل Drivers للعديد من الأجهزة الملحقة","a":false},{"q":"إزالة البرامج غير المستخدمة تزيد من المساحة التخزينية على القرص","a":true},{"q":"برنامج التشغيل Driver هو ملف أو ملفات يقوم نظام التشغيل بتثبيتها لاستخدام الجهاز الملحق الجديد بمميزاته الكاملة","a":true},{"q":"خاصية التوصيل والتشغيل Plug and Play هي قيام نظام التشغيل بإغلاق جهاز الكمبيوتر","a":false},{"q":"من مقدمي خدمات البريد الإلكتروني YouTube","a":false},{"q":"للحصول على أحد خدمات Gmail، يجب إنشاء حساب Google account","a":true},{"q":"من مميزات استخدام البريد الإلكتروني سهولة الاستخدام","a":true},{"q":"يعتبر البريد الإلكتروني نظام اتصال يدوي","a":false},{"q":"من أهم استخدامات البريد الإلكتروني تبادل الرسائل والمرفقات","a":true},{"q":"لا يمكن إرسال بريد إلكتروني لأكثر من شخص في عملية إرسال واحدة","a":false},{"q":"من عيوب استخدام البريد الإلكتروني الرسائل المزعجة Spam","a":true},{"q":"يعتبر البريد الإلكتروني من أدوات الاتصال المباشر","a":false},{"q":"من مقدمي خدمات البريد الإلكتروني Gmail","a":true},{"q":"من مميزات استخدام البريد الإلكتروني أنها خدمة مجانية","a":true},{"q":"للخروج من حسابك على Gmail، أنقر على أيقونة Sign in","a":false},{"q":"اسم المستخدم (User name) هو اسم فريد ومميز وغير محجوز من قبل أي شخص آخر","a":true},{"q":"ُتعرف خدمة البرمجيات والتطبيقات عبر الإنترنت بأنها مشاركة الملفات وتبادلها محلًيا","a":false},{"q":"خدمات تخزين الملفات ومشاركتها والوصول إليها في أي وقت ومن أي مكان، تسمى بالتخزين الحوسبي","a":true},{"q":"ُتعرف الحوسبة السحابية على أنها نموذج لتصميم قواعد البيانات","a":false},{"q":"من أمثلة برامج معالجة النصوص السحابية Google Docs","a":true},{"q":"خدمة التخزين الحوسبي هي تخزين الملفات والمجلدات محلًيا على جهاز الكمبيوتر","a":false},{"q":"ُتعرف خدمة مشاركة المصادر الإلكترونية عبر الحوسبة، بأنها مشاركة الملفات وتبادلها مع الآخرين عبر الإنترنت","a":true},{"q":"للوصول إلى خدمة Google Meet يجب أن يكون لديك حساب بنكي","a":false},{"q":"عند دعوتك لحضور اجتماع Google Meet يجب إرسال رابط الاجتماع لك","a":true},{"q":"من خلال Google Docs يمكن إجراء مكالمات فيديو جماعية، ومشاركة الشاشات، والدردشة","a":false},{"q":"للتعبير عن رأيك بطريقة منظمة أثناء اجتماع Google Meet يمكنك الضغط على أيقونة اليد","a":true},{"q":"لدعوة الآخرين لاجتماع Google Meet يجب إرسال رابط الاجتماع لهم","a":true},{"q":"يعتبر تطبيق Google Meet أحد طرق التواصل المباشر","a":true},{"q":"قاعدة البيانات هي عبارة عن مجموعة منظمة من البيانات المتعلقة بموضوع معين","a":true},{"q":"جدول البيانات هو عنصر غير أساسي في بناء قواعد البيانات","a":false},{"q":"يصعب استخدام قواعد البيانات في المواقع الإلكترونية","a":false},{"q":"تستخدم قواعد البيانات في حفظ بيانات الطلاب في المدرسة","a":true},{"q":"جدول البيانات هو المصدر الوحيد للبيانات داخل قاعدة البيانات","a":true},{"q":"نستخدم قواعد البيانات في تتبع المخزون في المتاجر","a":true},{"q":"قواعد البيانات هي مجموعة من البيانات والمعلومات غير المرتبطة مع بعضها البعض","a":false},{"q":"قيمة المفتاح الأساسي يمكن أن تتكرر داخل الجدول نفسه","a":false},{"q":"نستخدم برنامج Microsoft Access عندما يكون لدينا كمية كبيرة من البيانات المعقدة","a":true},{"q":"تحدد نوع بيان حقل اسم الطالب \"نص Text\" لإجراء عمليات حسابية عليه","a":false},{"q":"حقل المفتاح الأساسي ُيستخدم ليميز بشكل فريد كل سجل في الجدول","a":true},{"q":"نستخدم \"عرض تصميم\" الجدول لكتابة أسماء حقول الجدول وتحديد نوع البيان","a":true},{"q":"يمكن إنشاء نموذج جديد تحت اسم \"إدخال درجات الطلاب\" باستخدام معالج النماذج","a":true},{"q":"النموذج هو واجهة رسومية مصممة للتفاعل مع البيانات المخزنة في قاعدة البيانات","a":true},{"q":"نستخدم النموذج لإدخال أو تعديل أو حذف بيانات الجدول بطريقة منظمة ومريحة","a":true},{"q":"جميع البيانات التي تم إدخالها من خلال النموذج لا تظهر في الجدول","a":false},{"q":"هناك طرق متعددة لإنشاء نموذج في قاعدة بيانات Access","a":true},{"q":"يمكن إدخال البيانات من خلال جدول البيانات أو من خلال النموذج","a":true}],"mcq":[{"q":"تستخدم الحساسات في العديد من المهام منها:","opts":[["أ","ضبط درجات الحرارة"],["ب","تشغيل الأضواء بطرق مختلفة"],["ج","اكتشاف دخان الحرائق"],["د","كل ما سبق"]],"a":3},{"q":"من أمثلة الطاقة المتجددة:","opts":[["أ","الطاقة الشمسية"],["ب","الفحم"],["ج","البترول"],["د","الغاز الطبيعي"]],"a":0},{"q":"يمكنك استخدام تطبيقات الدفع الإلكتروني من خلال تطبيق:","opts":[["أ","انستاباي INSTAPAY"],["ب","جوجل ميت Google Meet"],["ج","واتس أب WhatsApp"],["د","البريد الإلكتروني E-mail"]],"a":0},{"q":"تعمل التكنولوجيا الخضراء وأدوات التحول الرقمي على:","opts":[["أ","زيادة تلوث مصادر البيئة"],["ب","تقليل الأضرار على البيئة المحيطة"],["ج","ارتفاع معدل استهلاك الخامات"],["د","زيادة تكلفة الخدمات الرقمية"]],"a":1},{"q":"معظم السيارات والمركبات الحديثة تحتوي على أنظمة تشغيل للتحكم في الوظائف المختلفة مثل:","opts":[["أ","أنظمة المعلومات والملاحة"],["ب","نقاط البيع"],["ج","أجهزة الصراف الآلي"],["د","الطباعة"]],"a":0},{"q":"........... عبارة عن جهاز إلكتروني يستطيع من خلاله العميل دفع ثمن المنتجات التي قام بشرائها:","opts":[["أ","محطات نقاط البيع"],["ب","أجهزة الصراف الآلي"],["ج","أنظمة التحكم الصناعية"],["د","الساعة الذكية"]],"a":0},{"q":"إزالة أحد البرامج تعني أنك تقوم:","opts":[["أ","بنسخ كافة الملفات الخاصة بالبرنامج على جهاز الكمبيوتر"],["ب","بحذف كافة الملفات الخاصة بالبرنامج من جهاز الكمبيوتر"],["ج","بلصق كافة الملفات الخاصة بالبرنامج على جهاز الكمبيوتر"],["د","حفظ كافة الملفات الخاصة بالبرنامج"]],"a":1},{"q":"عند تنزيل البرنامج من الإنترنت، يكون البرنامج على هيئة ........ ُيستخدم لتثبيت البرنامج:","opts":[["أ","بصمة رقمية"],["ب","ملف"],["ج","صور"],["د","جداول حسابية"]],"a":1},{"q":"أنظمة التشغيل الحديثة تتضمن قائمة من ........ للعديد من الأجهزة الملحقة:","opts":[["أ","البرامج الضارة"],["ب","الفيروسات"],["ج","الأغاني"],["د","برامج التشغيل Drivers"]],"a":3},{"q":"تؤدي إزالة البرامج غير المستخدمة إلى:","opts":[["أ","بطء في جهاز الكمبيوتر"],["ب","توفير في المساحة التخزينية"],["ج","صعوبة في استخدام الجهاز"],["د","توقف جهاز الكمبيوتر"]],"a":1},{"q":"يعتبر البريد الإلكتروني:","opts":[["أ","من أدوات الاتصال المباشر"],["ب","من أدوات الاتصال غير المباشر"],["ج","نظام اتصال يدوي"],["د","ملف نصي"]],"a":1},{"q":"من مميزات استخدام البريد الإلكتروني:","opts":[["أ","السرعة في إرسال واستقبال الرسائل بسرعة كبيرة"],["ب","رسائل مزعجة Spam"],["ج","الاحتيال"],["د","الفيروسات"]],"a":0},{"q":"البريد الإلكتروني:","opts":[["أ","نظام اتصال يدوي"],["ب","نظام اتصال رقمي"],["ج","نظام اتصال مباشر"],["د","نظام فيروسي"]],"a":1},{"q":"يتكون حساب جوجل (Google Account) من:","opts":[["أ","اسم المستخدم User Name وكلمة مرور Password"],["ب","اسم المستخدم User Name فقط"],["ج","كلمة مرور Password فقط"],["د","اسم صديقك"]],"a":0},{"q":"التواصل من مجالات استخدام الحوسبة السحابية في الحياة اليومية، ويتم من خلال:","opts":[["أ","البريد الإلكتروني"],["ب","البرمجيات والتطبيقات"],["ج","التخزين الحوسبي"],["د","Google Sheets"]],"a":0},{"q":"من أشهر موفري (مزودي) خدمات الحوسبة السحابية:","opts":[["1","Google Docs"],["2","Google Sheets"],["3","Google Classroom"],["4","Google Cloud Platform"]],"a":3},{"q":"Google Meet هو:","opts":[["أ","خدمة رسومية فقط"],["ب","خدمة صوتية فقط"],["ج","خدمة تخزينية"],["د","خدمة مؤتمرات الفيديو"]],"a":3},{"q":"لإنشاء اجتماع الأسبوع القادم من خلال Google Meet تختار:","opts":[["أ","بدء اجتماع فوري"],["ب","اجتماع لوقت لاحق"],["ج","إيقاف مشاركة العرض"],["د","مشاركة الشاشات"]],"a":1},{"q":"إذا كان لديك كمية كبيرة من البيانات المعقدة، يجب استخدام برنامج:","opts":[["أ","Excel"],["ب","Word"],["ج","Access"],["د","Paint"]],"a":2},{"q":"في جدول البيانات يمثل كل ........ سجل واحد من البيانات:","opts":[["أ","صف"],["ب","عمود"],["ج","خلية"],["د","ملف"]],"a":0},{"q":"نحدد نوع بيان حقول الدرجات من النوع ........ لإجراء عملية حسابية عليها:","opts":[["أ","Date"],["ب","Text"],["ج","Number"],["د","Word"]],"a":2},{"q":"في جدول قواعد البيانات يجب أن تحدد لكل ........ نوع البيان الذي يحتويه:","opts":[["أ","صف"],["ب","عمود"],["ج","خلية"],["د","ملف"]],"a":1},{"q":"لتصميم واجهة رسومية مخصصة للتفاعل مع البيانات المخزنة في قاعدة البيانات نستخدم:","opts":[["أ","النماذج"],["ب","الاستعلامات"],["ج","الجداول"],["د","التقارير"]],"a":0},{"q":"لإنشاء نموذج من الجدول \"درجات الطلاب\" في قاعدة بياناتك بشكل سريع اختر Create ثم اختر:","opts":[["أ","Design"],["ب","Form"],["ج","Blank"],["د","Query"]],"a":1}],"essay":[{"q":"أذكر أمثلة لمحطات نقاط البيع (POS)؟","a":"أجهزة الدفع الإلكتروني في المتاجر والمولات والمطاعم والصيدليات لدفع ثمن المشتريات بالبطاقات."},{"q":"أذكر أنظمة تشغيل الساعات الذكية؟","a":"watchOS (Apple)، Wear OS (Google)."},{"q":"ما هو دور نظام التشغيل في إدارة المكونات المادية لجهاز الكمبيوتر؟","a":"يتحكم في جميع المكونات المادية ويديرها ويجعلها تعمل بتكامل وتناغم مع البرمجيات والمستخدم."},{"q":"ما هي أنظمة التشغيل التي تعمل بها أجهزة التليفزيون الذكية؟","a":"Android TV و Tizen و webOS."},{"q":"هل يستخدم برنامج معالجة النصوص لإدارة المكونات المادية؟","a":"لا، لأنه برنامج تطبيقي، والمسؤول هو نظام التشغيل."},{"q":"ما هي أنظمة التشغيل التي تستخدمها الخوادم؟","a":"Microsoft Windows Server وتوزيعات Linux المختلفة."},{"q":"أذكر فائدة استخدام أنظمة التشغيل في السيارات الحديثة؟","a":"التحكم في أنظمة المعلومات والترفيه والملاحة وتقنيات مساعدة السائق."},{"q":"وضح طريقة إلغاء تثبيت البرامج على جهاز الكمبيوتر؟","a":"عبر أمر الإزالة المرفق مع البرنامج، أو عبر Control Panel ← Uninstall a program ← تحديد البرنامج ← Uninstall."},{"q":"ماذا يفعل نظام التشغيل تلقائًيا عند اكتشاف جهاز ملحق جديد؟","a":"يبحث عن تعريفه (Driver) في قائمة التعريفات المدمجة ويثبته تلقائًيا دون تدخل المستخدم."},{"q":"أذكر مثالين لأجهزة يتم توصيلها بالكمبيوتر ويدعمها نظام التشغيل؟","a":"الطابعة (Printer)، كاميرا الويب (Webcam)، الماسح الضوئي (Scanner)."},{"q":"ما فائدة إزالة البرامج غير المستخدمة من جهاز الكمبيوتر؟","a":"توفير مساحة تخزينية على القرص الصلب وزيادة سرعة الجهاز وسهولة استخدامه."},{"q":"ما المقصود بخاصية التوصيل والتشغيل (Plug and Play)؟","a":"اكتشاف النظام للجهاز الملحق تلقائًيا عند توصيله بمنفذ USB وتثبيت تعريفه دون تدخل المستخدم."},{"q":"وضح الدور الأساسي لبرنامج التشغيل (Driver)؟","a":"هو حلقة الوصل التي تمكن نظام التشغيل من التعرف على الجهاز الملحق وتشغيله بكامل مميزاته."},{"q":"كيف يمكنك حذف بعض البرامج بدون الحاجة لدخول لوحة التحكم؟","a":"عن طريق استخدام أمر الإزالة أو إلغاء التثبيت (Uninstall) المرفق مع البرنامج نفسه."},{"q":"كم عدد الأشخاص الذين يمكن إرسال بريد إلكتروني واحد إليهم؟","a":"يمكن إرساله إلى عدد كبير من الأشخاص في عملية إرسال واحدة."},{"q":"كيف ُيصنف نظام الاتصال في البريد الإلكتروني؟","a":"نظام اتصال رقمي غير مباشر."},{"q":"ما الخاصية الأساسية التي يجب توفرها في اسم المستخدم (User name)؟","a":"أن يكون اسًما فريًدا ومميًزا وغير محجوز من قبل أي شخص آخر."},{"q":"ما المقصود بالتخزين السحابي وكيف يختلف عن التخزين المحلي؟","a":"حفظ الملفات عبر الإنترنت للوصول إليها من أي مكان وزمان، بينما المحلي يحفظها على الجهاز نفسه فقط."},{"q":"ما هو المفهوم العلمي الصحيح للحوسبة السحابية؟","a":"نموذج لتقديم الخدمات الرقمية (تخزين، برمجيات، مشاركة) عبر شبكة الإنترنت."},{"q":"ما الطريقة المتبعة لدعوة الآخرين لاجتماع Google Meet؟","a":"نسخ رابط الاجتماع وإرساله للمدعوين عبر البريد الإلكتروني أو واتساب."},{"q":"كيف تعبر عن رأيك بطريقة منظمة أثناء اجتماع Google Meet؟","a":"بالضغط على أيقونة رفع اليد لطلب الإذن بالحديث."},{"q":"عرف قاعدة البيانات ووضح كيف تساهم في تنظيم المعلومات؟","a":"مجموعة من البيانات المنظمة والمرتبطة حول موضوع معين ُتحفظ رقمًيا لسهولة استرجاعها بكفاءة."},{"q":"ما وظيفة عرض التصميم Design View للجدول؟","a":"كتابة أسماء الحقول (Field Name) وتحديد نوع البيان (Data Type) لكل حقل."},{"q":"ما أهمية حقل المفتاح الأساسي Primary Key؟","a":"يميز كل سجل بشكل فريد ولا تتكرر قيمته أبًدا داخل الجدول."},{"q":"متى ُيفضل استخدام Access مقارنة بـ Excel؟","a":"عند وجود كمية كبيرة من البيانات المعقدة أو الحاجة لربط الجداول بعلاقات أو مستوى أمان أعلى."},{"q":"ما العلاقة بين البيانات التي تدخل عبر النموذج والجدول المرتبط به؟","a":"أي بيان ُيدخل أو ُيعدل في النموذج يظهر تلقائًيا في الجدول الأصلي."}]};</script>
+<script>(function(){
+  var D = window.__DATA__;
+  var CFG = { tf:5, mcq:5, essay:2, tfMark:2, mcqMark:2, essayMark:2 };
+  var TOTAL = CFG.tf*CFG.tfMark + CFG.mcq*CFG.mcqMark + CFG.essay*CFG.essayMark;
+  var AR = /[\u0600-\u06FF]/;
+  var exam, st, graded=false, armed=false;
+
+  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  function pick(arr,n){ return shuffle(arr.slice()).slice(0,n); }
+  function el(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function $(id){ return document.getElementById(id); }
+
+  function start(){
+    exam = { tf: pick(D.tf, CFG.tf), mcq: pick(D.mcq, CFG.mcq), essay: pick(D.essay, CFG.essay) };
+    st = { tf: exam.tf.map(function(){return null;}), mcq: exam.mcq.map(function(){return null;}),
+           text: exam.essay.map(function(){return '';}), mark: exam.essay.map(function(){return null;}) };
+    graded=false; armed=false;
+    $('result').hidden=true; $('review').hidden=true; $('result').innerHTML=''; $('review').innerHTML='';
+    $('gradeBtn').textContent='سلّم الامتحان'; $('gradeBtn').classList.remove('ghost');
+    render(); updateBar();
+  }
+
+  function render(){
+    var tfH=$('tfList'), mcqH=$('mcqList'), esH=$('essayList');
+    tfH.innerHTML=''; mcqH.innerHTML=''; esH.innerHTML='';
+
+    exam.tf.forEach(function(it,i){
+      var card=el('div','q'); card.id='tf-'+i;
+      var head=el('div','q-head');
+      head.appendChild(el('div','num', String(i+1)));
+      var t=el('div','q-text'); t.textContent=it.q; if(!AR.test(it.q)) t.classList.add('ltr');
+      head.appendChild(t); card.appendChild(head);
+      var box=el('div','opts tf');
+      [['صح',true,'✓'],['غلط',false,'✗']].forEach(function(o){
+        var b=el('button','opt tfbtn'); b.type='button'; b.setAttribute('aria-pressed','false');
+        var ic=el('span','ico',o[2]); ic.setAttribute('aria-hidden','true');
+        b.appendChild(ic); b.appendChild(el('span','tx',o[0]));
+        b.dataset.v = o[1]?'1':'0';
+        b.addEventListener('click', function(){
+          if(graded) return;
+          st.tf[i]=o[1];
+          [].forEach.call(box.children,function(x){ x.setAttribute('aria-pressed', (x.dataset.v==='1')===o[1]?'true':'false'); });
+          updateBar();
+        });
+        box.appendChild(b);
+      });
+      card.appendChild(box); tfH.appendChild(card);
+    });
+
+    exam.mcq.forEach(function(it,i){
+      var card=el('div','q'); card.id='mcq-'+i;
+      var head=el('div','q-head');
+      head.appendChild(el('div','num', String(i+1)));
+      var t=el('div','q-text'); t.textContent=it.q; if(!AR.test(it.q)) t.classList.add('ltr');
+      head.appendChild(t); card.appendChild(head);
+      var box=el('div','opts');
+      it.opts.forEach(function(o,j){
+        var b=el('button','opt'); b.type='button'; b.setAttribute('aria-pressed','false');
+        b.appendChild(el('span','lbl',o[0]));
+        var tx=el('span','tx',o[1]); if(!AR.test(o[1])) tx.classList.add('ltr');
+        b.appendChild(tx); b.dataset.i=String(j);
+        b.addEventListener('click', function(){
+          if(graded) return;
+          st.mcq[i]=j;
+          [].forEach.call(box.children,function(x){ x.setAttribute('aria-pressed', Number(x.dataset.i)===j?'true':'false'); });
+          updateBar();
+        });
+        box.appendChild(b);
+      });
+      card.appendChild(box); mcqH.appendChild(card);
+    });
+
+    exam.essay.forEach(function(it,i){
+      var card=el('div','q'); card.id='ess-'+i;
+      var head=el('div','q-head');
+      head.appendChild(el('div','num', String(i+1)));
+      var t=el('div','q-text'); t.textContent=it.q; if(!AR.test(it.q)) t.classList.add('ltr');
+      head.appendChild(t); card.appendChild(head);
+      var ta=document.createElement('textarea');
+      ta.className='ta'; ta.setAttribute('rows','4');
+      ta.setAttribute('placeholder','اكتب إجابتك هنا…');
+      ta.setAttribute('aria-label','إجابة السؤال المقالي '+(i+1));
+      ta.addEventListener('input', function(){ st.text[i]=ta.value; updateBar(); });
+      card.appendChild(ta);
+      esH.appendChild(card);
+    });
+  }
+
+  function answered(){
+    var n=0;
+    st.tf.forEach(function(v){ if(v!==null) n++; });
+    st.mcq.forEach(function(v){ if(v!==null) n++; });
+    st.text.forEach(function(v){ if(String(v).trim().length>0) n++; });
+    return n;
+  }
+  function totalQ(){ return CFG.tf+CFG.mcq+CFG.essay; }
+
+  function updateBar(){
+    var a=answered(), n=totalQ();
+    $('bar').style.width=(a/n*100).toFixed(1)+'%';
+    $('cnt').textContent=a; $('tot2').textContent=n;
+    var c2=$('cnt2'), t3=$('tot3'); if(c2) c2.textContent=a; if(t3) t3.textContent=n;
+    if(!graded && armed && a<n){
+      $('gradeBtn').textContent='متأكد؟ سلّم';
+      $('state').innerHTML='فيه <b>'+(n-a)+'</b> سؤال من غير إجابة — هيتحسبوا غلط';
+    } else if(!graded){
+      $('gradeBtn').textContent='سلّم الامتحان';
+      $('state').innerHTML='أجبت <b>'+a+'</b> من <b>'+n+'</b>';
+    }
+  }
+
+  function score(){
+    var tfOk=0, mcqOk=0, ess=0, essSet=0;
+    exam.tf.forEach(function(it,i){ if(st.tf[i]!==null && st.tf[i]===it.a) tfOk++; });
+    exam.mcq.forEach(function(it,i){ if(st.mcq[i]!==null && st.mcq[i]===it.a) mcqOk++; });
+    exam.essay.forEach(function(it,i){ if(st.mark[i]!==null){ ess+=st.mark[i]; essSet++; } });
+    return { tfOk:tfOk, mcqOk:mcqOk, ess:ess, essSet:essSet,
+             total: tfOk*CFG.tfMark + mcqOk*CFG.mcqMark + ess };
+  }
+
+  function badge(correct, missed){
+    return el('span','mark-badge '+(correct?'good':(missed?'miss':'bad')), correct?'صح':(missed?'لم تُجب':'خطأ'));
+  }
+
+  function grade(){
+    graded=true;
+    var review=[];
+
+    exam.tf.forEach(function(it,i){
+      var card=$('tf-'+i), v=st.tf[i], ok=(v!==null && v===it.a);
+      card.classList.add(ok?'good':(v===null?'miss':'bad'));
+      [].forEach.call(card.querySelectorAll('.opt'),function(b){
+        b.disabled=true;
+        var isTrue = b.dataset.v==='1';
+        if(isTrue===it.a) b.classList.add('correct');
+        else if(v!==null && isTrue===v) b.classList.add('wrong');
+      });
+      card.querySelector('.q-head').appendChild(badge(ok, v===null));
+      if(!ok) review.push({k:'صح/غلط', n:i+1, q:it.q, you:(v===null?null:(v?'صح':'غلط')), right:(it.a?'صح':'غلط')});
+    });
+
+    exam.mcq.forEach(function(it,i){
+      var card=$('mcq-'+i), v=st.mcq[i], ok=(v!==null && v===it.a);
+      card.classList.add(ok?'good':(v===null?'miss':'bad'));
+      [].forEach.call(card.querySelectorAll('.opt'),function(b){
+        b.disabled=true; var j=Number(b.dataset.i);
+        if(j===it.a) b.classList.add('correct');
+        else if(v!==null && j===v) b.classList.add('wrong');
+      });
+      card.querySelector('.q-head').appendChild(badge(ok, v===null));
+      if(!ok) review.push({k:'اختيار', n:i+1, q:it.q,
+        you:(v===null?null:(it.opts[v][0]+' - '+it.opts[v][1])),
+        right:(it.opts[it.a][0]+' - '+it.opts[it.a][1])});
+    });
+
+    exam.essay.forEach(function(it,i){
+      var card=$('ess-'+i);
+      var ta=card.querySelector('.ta'); ta.disabled=true; ta.style.display='none';
+      var you=String(st.text[i]||'').trim();
+      var wrap=el('div');
+      wrap.innerHTML='<div class="your"><b>إجابتك</b>'+ (you? esc(you) : '<span style="color:#8a99ad">لم تكتب إجابة</span>') +'</div>'
+        + '<div class="model"><div class="model-t">الإجابة النموذجية</div><div class="model-b">'+esc(it.a)+'</div></div>'
+        + '<div class="selfmark">'
+        +   '<button type="button" class="sm full" data-m="2" aria-pressed="false">إجابتي مطابقة (2)</button>'
+        +   '<button type="button" class="sm half" data-m="1" aria-pressed="false">ناقصة (1)</button>'
+        +   '<button type="button" class="sm zero" data-m="0" aria-pressed="false">غلط (0)</button>'
+        + '</div>';
+      card.appendChild(wrap);
+      [].forEach.call(wrap.querySelectorAll('.sm'),function(b){
+        b.addEventListener('click', function(){
+          st.mark[i]=Number(b.dataset.m);
+          [].forEach.call(wrap.querySelectorAll('.sm'),function(x){ x.setAttribute('aria-pressed', x===b?'true':'false'); });
+          paintResult();
+        });
+      });
+    });
+
+    $('gradeBtn').textContent='امتحان جديد';
+    $('gradeBtn').classList.add('ghost');
+    $('state').innerHTML='امتحان جديد بأسئلة مختلفة';
+    paintResult();
+    paintReview(review);
+    var r=$('result'); if(r && r.scrollIntoView) r.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+
+  function paintResult(){
+    var s=score(), pct=Math.round(s.total/TOTAL*100);
+    var color = pct>=85?'#15803d':(pct>=60?'#0ea5e9':(pct>=40?'#f59e0b':'#b91c1c'));
+    var msg = pct>=85?'ممتاز! شغل عالي جدًا 🎯':(pct>=70?'جيد جدًا، قرّب من الإتقان 👍':(pct>=50?'كويس، راجع اللي غلط وهتوصل 💪':'محتاج مراجعة، متزعلش — جرّب امتحان جديد 📚'));
+    var C=2*Math.PI*54, off=C-(pct/100)*C;
+    var pending = CFG.essay - s.essSet;
+    var h=''
+      + '<div class="res-top">'
+      +  '<div class="donut"><svg viewBox="0 0 132 132" width="132" height="132" aria-hidden="true">'
+      +    '<circle cx="66" cy="66" r="54" fill="none" stroke="#e6edf6" stroke-width="13"/>'
+      +    '<circle cx="66" cy="66" r="54" fill="none" stroke="'+color+'" stroke-width="13" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'"/>'
+      +  '</svg><div class="val"><b>'+pct+'%</b><span>النسبة</span></div></div>'
+      +  '<div class="res-score"><div class="big">'+s.total+' من '+TOTAL+'</div>'
+      +    '<div class="sub">درجتك في الامتحان</div>'
+      +    '<div class="msg" style="color:'+color+'">'+msg+'</div></div>'
+      + '</div>'
+      + '<div class="breakdown">'
+      +  '<div class="bd"><b>'+(s.tfOk*CFG.tfMark)+' من '+(CFG.tf*CFG.tfMark)+'</b><span>صح أم خطأ</span></div>'
+      +  '<div class="bd"><b>'+(s.mcqOk*CFG.mcqMark)+' من '+(CFG.mcq*CFG.mcqMark)+'</b><span>اختيار من متعدد</span></div>'
+      +  '<div class="bd"><b>'+s.ess+' من '+(CFG.essay*CFG.essayMark)+'</b><span>مقالي</span></div>'
+      + '</div>'
+      + (pending>0 ? '<div class="pending">لسه محددتش درجة '+pending+' سؤال مقالي — اختار «مطابقة / ناقصة / غلط» تحت في القسم المقالي، والدرجة هتتحدث فورًا.</div>' : '');
+    var R=$('result'); R.innerHTML=h; R.hidden=false;
+  }
+
+  function paintReview(review){
+    var RV=$('review');
+    if(!review.length){
+      RV.innerHTML='<h3 class="rev-title">مراجعة الغلط</h3><div class="allgood">ما شاء الله — كل إجابات صح أم خطأ والاختيار صحيحة 🎉</div>';
+      RV.hidden=false; return;
+    }
+    var head='<h3 class="rev-title">مراجعة الغلط <em>'+review.length+' سؤال</em></h3>';
+    var body=review.map(function(r){
+      var you=r.you===null?'لم تُجب':r.you;
+      var l1=AR.test(you)?'':' ltr', l2=AR.test(r.right)?'':' ltr';
+      return '<div class="rev-item"><div class="rv-q"><span class="n">'+r.k+' '+r.n+'.</span> '+esc(r.q)+'</div>'
+        + '<div class="rv-row you"><span>إجابتك:</span><div class="tx'+l1+'">'+esc(you)+'</div></div>'
+        + '<div class="rv-row right"><span>الصح:</span><div class="tx'+l2+'">'+esc(r.right)+'</div></div></div>';
+    }).join('');
+    RV.innerHTML=head+body; RV.hidden=false;
+  }
+
+  $('gradeBtn').addEventListener('click', function(){
+    if(graded){ start(); window.scrollTo({top:0,behavior:'smooth'}); return; }
+    if(!armed && answered()<totalQ()){ armed=true; updateBar(); return; }
+    grade();
+  });
+
+  start();
+})();
+</script>
+</body>
+</html>
